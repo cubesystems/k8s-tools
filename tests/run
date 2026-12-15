@@ -329,9 +329,10 @@ bash "$test_tools/secrets" decrypt test "$test_project/values/test.yaml" | yq -o
 [ "$encrypted_before" = "$(yq '.secrets["app-config"].data.UNCHANGED' "$test_project/values/test.yaml")" ]
 grep -q '# Preserve this document comment.' "$test_project/values/test.yaml"
 grep -q '# Preserve this secret comment.' "$test_project/values/test.yaml"
+grep -qx '# Preserve this outdented comment.' "$test_project/values/test.yaml"
 [ "$blank_lines_before" -ge 2 ]
 [ "$blank_lines_before" = "$(grep -c '^$' "$test_project/values/test.yaml")" ]
-echo 'ok: secrets set preserves multiline bytes, comments, blank lines, and unrelated ciphertext'
+echo 'ok: secrets set preserves multiline bytes, comments and their indentation, blank lines, and unrelated ciphertext'
 printf 'positional' | bash "$test_tools/secrets" set test "$test_project/values/test.yaml" --secret app-config --key POSITIONAL --stdin
 printf 'implicit' | bash "$test_tools/secrets" set test --secret app-config --key IMPLICIT --stdin 2> "$test_dir/stderr"
 grep -qF "Using $(realpath "$test_project/values/test.yaml")" "$test_dir/stderr"

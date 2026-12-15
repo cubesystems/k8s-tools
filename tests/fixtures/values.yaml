@@ -9,4 +9,5 @@ secrets:
       ORIGINAL: original-value
       UNCHANGED: unchanged-value
 
+# Preserve this outdented comment.
       TRAILING: trailing-value

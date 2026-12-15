@@ -3,6 +3,11 @@
 Versions are Git tags; `./k8s/update` offers the latest one. Read the entries between
 your installed version (`./k8s/deploy --version`) and the one you install.
 
+## 2.7.1
+
+- `secrets encrypt --in-place`, `set`, `edit` and `rekey` keep the indentation of the comments
+  in the values files and `deployments.yaml` they change.
+
 ## 2.7.0
 
 - Restore `build_dockerconfigjson SERVER USERNAME PASSWORD` with the original YAML
